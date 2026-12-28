@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
+import { site } from "@/lib/site";
 
-const BASE = "https://hallcraft.online";
-const lastModified = new Date("2026-11-19");
+const lastModified = new Date("2026-12-27");
 
 const publicPaths: {
   path: string;
@@ -14,13 +14,14 @@ const publicPaths: {
   { path: "/templates", priority: 0.8, changeFrequency: "monthly" },
   { path: "/about", priority: 0.7, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/verify", priority: 0.6, changeFrequency: "monthly" },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
   { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return publicPaths.map(({ path, priority, changeFrequency }) => ({
-    url: `${BASE}${path}`,
+    url: `${site.url}${path}`,
     lastModified,
     changeFrequency,
     priority,

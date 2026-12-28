@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BrainCircuit, Calculator, Footprints, LayoutTemplate, ShieldCheck, Wand2 } from "lucide-react";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { PageShell, Section, Bullets } from "@/components/marketing/page-shell";
 
-export const metadata: Metadata = {
-  title: "Intelligence",
+export const metadata = pageMetadata({
+  title: "Intelligence | Hallcraft",
+  path: "/intelligence",
   description:
     "AI-powered floor plan generation, spatial reasoning checks, capacity counting and safety validation. Intelligence that works from measurements, not guesses.",
-};
+});
 
 export default function IntelligencePage() {
   return (
@@ -32,7 +33,7 @@ export default function IntelligencePage() {
         </p>
       </Section>
 
-      <Section title="Six intelligence passes">
+      <Section title="Four passes live today, two planned">
         <div className="space-y-6">
           <div className="flex gap-4">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#ddd6c8] bg-[#f8f4ea]">
@@ -52,10 +53,10 @@ export default function IntelligencePage() {
               <LayoutTemplate className="h-4.5 w-4.5 text-[#5b4fd6]" />
             </span>
             <div>
-              <h3 className="font-semibold text-[#111]">Drawings and photos in</h3>
+              <h3 className="font-semibold text-[#111]">Drawings and photos in (planned)</h3>
               <p className="mt-1 text-[13px] leading-relaxed text-[#5d574c]">
                 Bring a venue sketch, an architectural drawing or a phone photo of the room. The
-                workspace helps turn what is visible into a working footprint.
+                workspace will help turn what is visible into a working footprint.
               </p>
             </div>
           </div>
@@ -67,7 +68,7 @@ export default function IntelligencePage() {
             <div>
               <h3 className="font-semibold text-[#111]">Spatial reasoning pass</h3>
               <p className="mt-1 text-[13px] leading-relaxed text-[#5d574c]">
-                Overlaps, blocked exits, narrow aisles and wasted pockets of floor are surfaced
+                Overlaps, blocked entrances, narrow walkways and items outside the room are surfaced
                 while the plan is still moving, before anything is ordered.
               </p>
             </div>
@@ -93,8 +94,8 @@ export default function IntelligencePage() {
             <div>
               <h3 className="font-semibold text-[#111]">Safety, flagged early</h3>
               <p className="mt-1 text-[13px] leading-relaxed text-[#5d574c]">
-                The room check calls out obstructed exits, crowded paths, insufficient spacing and
-                accessibility concerns, as recommendations for a human to verify.
+                The room check calls out obstructed entrances, overlapping items, narrow walkways and
+                guests without a seat, as recommendations for a human to verify.
               </p>
             </div>
           </div>
@@ -104,7 +105,7 @@ export default function IntelligencePage() {
               <Footprints className="h-4.5 w-4.5 text-[#5b4fd6]" />
             </span>
             <div>
-              <h3 className="font-semibold text-[#111]">Movement & budget</h3>
+              <h3 className="font-semibold text-[#111]">Movement & budget (planned)</h3>
               <p className="mt-1 text-[13px] leading-relaxed text-[#5d574c]">
                 Model guest and service movement to see where the room bottlenecks, and estimate
                 furniture and production against your own prices or vendor list.
@@ -127,14 +128,13 @@ export default function IntelligencePage() {
 
       <Section title="How to use it">
         <p>
-          The intelligence layer is built into the studio workspace. Start a new plan with a brief
-          or upload a venue sketch, and Hallcraft returns a measured first draft. As you adjust the
+          The intelligence layer is built into the studio workspace. Start a new plan with a
+          brief, and Hallcraft returns a measured first draft. As you adjust the
           layout, the spacing checks and capacity counts update automatically.
         </p>
         <p>
-          Every intelligence feature runs locally in your browser where possible, and when server
-          processing is needed for complex reasoning, your plan data remains private to your
-          workspace.
+          Every live intelligence feature runs locally in your browser, so your brief and your plan
+          stay on your device.
         </p>
       </Section>
 
@@ -147,7 +147,7 @@ export default function IntelligencePage() {
             Try the intelligence layer in a live workspace
           </p>
           <p className="mt-1 text-[11.5px] leading-relaxed text-[#7c7568]">
-            Start with a brief or upload a room sketch and see the first draft generate.
+            Start with a brief and see the first draft generate.
           </p>
         </div>
         <Link

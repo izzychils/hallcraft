@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Providers } from "@/components/providers";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hallcraft.online"),
+  metadataBase: new URL(site.url),
   title: "Hallcraft: AI-powered event space design, planned to the centimetre",
   description:
     "Design event spaces before they exist. Hallcraft uses AI to turn your brief into an editable 2D floor plan, seats your guests, and checks the room before the first crate arrives.",
@@ -19,9 +20,6 @@ export const metadata: Metadata = {
     "wedding floor plan",
     "event planning software",
   ],
-  alternates: {
-    canonical: "/",
-  },
   robots: {
     index: true,
     follow: true,
@@ -42,7 +40,7 @@ export const metadata: Metadata = {
     title: "Hallcraft: AI-powered event space design, planned to the centimetre",
     description:
       "Design event spaces before they exist. Hallcraft uses AI to turn a brief into an editable 2D floor plan, seats your guests, and checks the room before the first crate arrives.",
-    url: "https://hallcraft.online",
+    url: site.url,
     siteName: "Hallcraft",
     locale: "en_NG",
     type: "website",
@@ -60,9 +58,10 @@ const structuredData = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://hallcraft.online/#organization",
+      "@id": `${site.url}/#organization`,
       name: "Hallcraft",
-      url: "https://hallcraft.online",
+      url: site.url,
+      logo: `${site.url}/hallcraft-logo.png`,
       email: "hello@hallcraft.online",
       description:
         "Hallcraft is a floor plan studio for events: draw the room, seat the guests, check the spacing and share an exact plan.",
@@ -74,10 +73,10 @@ const structuredData = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://hallcraft.online/#website",
-      url: "https://hallcraft.online",
+      "@id": `${site.url}/#website`,
+      url: site.url,
       name: "Hallcraft",
-      publisher: { "@id": "https://hallcraft.online/#organization" },
+      publisher: { "@id": `${site.url}/#organization` },
       inLanguage: "en",
     },
     {
@@ -86,16 +85,16 @@ const structuredData = {
       applicationCategory: "DesignApplication",
       applicationSubCategory: "Event floor plan software",
       operatingSystem: "Web browser",
-      url: "https://hallcraft.online",
+      url: site.url,
       description:
-        "An editable 2D floor plan studio for events: tables, seating, spacing checks, templates and shareable plans for venues and teams.",
+        "An editable 2D floor plan studio for events: tables, seating, spacing checks, templates and plan exports for venues and teams.",
       featureList: [
         "2D floor plan editor",
-        "Guest seating",
+        "Layout drafts from a written brief",
+        "Seat counts per table",
         "Spacing and capacity checks",
         "Event templates",
-        "Shareable plan links",
-        "Export for venues",
+        "PNG, PDF and plan data exports",
       ],
     },
   ],

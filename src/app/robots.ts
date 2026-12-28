@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { site } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -7,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/dashboard", "/login", "/signup", "/studio"],
     },
-    sitemap: "https://hallcraft.online/sitemap.xml",
-    host: "https://hallcraft.online",
+    sitemap: `${site.url}/sitemap.xml`,
+    host: site.url,
   };
 }

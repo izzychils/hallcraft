@@ -14,5 +14,7 @@ export const site = {
   companyLine: "Hallcraft", // "Hallcraft is a product of Ivents.",
   email: "hello@hallcraft.online",
   location: "Lagos, Nigeria",
-  lastUpdated: "4 November 2026",
+  /** Official company registration number. Shown on /verify once filled in. */
+  registrationNumber: "",
+  lastUpdated: "27 December 2026",
 } as const;

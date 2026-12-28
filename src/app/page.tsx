@@ -25,6 +25,14 @@ import { FloorPlanPreview } from "@/features/floorplan/render";
 import { TEMPLATE_BY_ID } from "@/features/floorplan/templates";
 import { FLOORPLAN_DEFINITIONS } from "@/features/floorplan/constants";
 import { DefinitionIcon } from "@/features/floorplan/icons";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata({
+  title: "Hallcraft: AI-powered event space design, planned to the centimetre",
+  description:
+    "Design event spaces before they exist. Hallcraft uses AI to turn your brief into an editable 2D floor plan, seats your guests, and checks the room before the first crate arrives.",
+  path: "/",
+});
 
 const TRUST = ["Northlight Events", "The Foundry", "Dock 9", "Grand Hall", "The Orangery"];
 
@@ -69,8 +77,9 @@ const FEATURES = [
   {
     icon: Users,
     title: "One drawing, every department",
-    copy: "Planners, production, venue teams and vendors work from the same saved version. Permissions decide who can edit, comment or only view.",
+    copy: "Planners, production, venue teams and vendors working from the same saved version, with permissions that decide who can edit, comment or only view.",
     tag: "Collaboration",
+    planned: true,
   },
   {
     icon: Download,
@@ -90,13 +99,14 @@ const INTELLIGENCE = [
   {
     index: "02",
     title: "Drawings and photos in",
-    copy: "Bring a venue sketch, an architectural drawing or a phone photo of the room. The workspace helps turn what is visible into a working footprint.",
+    copy: "Bring a venue sketch, an architectural drawing or a phone photo of the room. The workspace will help turn what is visible into a working footprint.",
     icon: LayoutTemplate,
+    planned: true,
   },
   {
     index: "03",
     title: "Spatial reasoning pass",
-    copy: "Overlaps, blocked exits, narrow aisles and wasted pockets of floor are surfaced while the plan is still moving, before anything is ordered.",
+    copy: "Overlaps, blocked entrances, narrow walkways and items outside the room are surfaced while the plan is still moving, before anything is ordered.",
     icon: BrainCircuit,
   },
   {
@@ -108,7 +118,7 @@ const INTELLIGENCE = [
   {
     index: "05",
     title: "Safety, flagged early",
-    copy: "The room check calls out obstructed exits, crowded paths, insufficient spacing and accessibility concerns, as recommendations for a human to verify.",
+    copy: "The room check calls out obstructed entrances, overlapping items, narrow walkways and guests without a seat, as recommendations for a human to verify.",
     icon: ShieldCheck,
   },
   {
@@ -116,6 +126,7 @@ const INTELLIGENCE = [
     title: "Movement & budget",
     copy: "Model guest and service movement to see where the room bottlenecks, and estimate furniture and production against your own prices or vendor list.",
     icon: Footprints,
+    planned: true,
   },
 ];
 
@@ -168,7 +179,7 @@ export default function LandingPage() {
               Event spatial design, before the build
             </div>
             <p className="text-[10px] uppercase tracking-[0.18em] text-[#928b7d]">
-              Studio preview · 2D plans · localStorage
+              Live now · 2D plans · Runs in your browser
             </p>
           </div>
 
@@ -244,7 +255,7 @@ export default function LandingPage() {
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
                 <a
-                  href="/platform"
+                  href="#platform"
                   className="inline-flex items-center gap-1.5 border-b border-[#b7ae9e] pb-1 text-[12px] font-medium text-[#2f2b24] transition-colors hover:border-[#111]"
                 >
                   See a live room
@@ -712,6 +723,7 @@ export default function LandingPage() {
               </div>
               <p className="mt-8 text-[10px] uppercase tracking-[0.14em] text-[#9a9284]">
                 {feature.tag}
+                {feature.planned ? <PlannedTag /> : null}
               </p>
               <h3 className="mt-2 max-w-[280px] text-[17px] font-medium leading-[1.15] tracking-[-0.025em]">
                 {feature.title}
@@ -736,7 +748,7 @@ export default function LandingPage() {
             </h2>
             <p className="mt-4 max-w-md text-[12.5px] leading-6 text-[#6f695e]">
               A plan is more than shapes on a floor. Hallcraft reads the room for capacity,
-              movement, safety and cost, then gives the decision back to you.
+              spacing and safety, then gives the decision back to you.
             </p>
             <div className="mt-6 rounded-xl border border-[#e2dbcd] bg-[#f6f1e6] p-4">
               <p className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.13em] text-[#7c7568]">
@@ -770,7 +782,10 @@ export default function LandingPage() {
                   <item.icon className="h-3.5 w-3.5" />
                 </span>
                 <div>
-                  <h3 className="text-[14px] font-medium tracking-[-0.02em]">{item.title}</h3>
+                  <h3 className="text-[14px] font-medium tracking-[-0.02em]">
+                    {item.title}
+                    {item.planned ? <PlannedTag /> : null}
+                  </h3>
                   <p className="mt-1 max-w-lg text-[11px] leading-5 text-[#7c7568]">{item.copy}</p>
                 </div>
               </article>
@@ -942,6 +957,14 @@ export default function LandingPage() {
 
       <Footer />
     </div>
+  );
+}
+
+function PlannedTag() {
+  return (
+    <span className="ml-2 inline-block rounded-full border border-[#d8d0c1] px-2 py-0.5 align-middle text-[9.5px] font-medium normal-case tracking-normal text-[#6f695e]">
+      Planned
+    </span>
   );
 }
 

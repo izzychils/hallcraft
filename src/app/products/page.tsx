@@ -1,54 +1,35 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/metadata";
+import { liveProducts, plannedFeatures } from "@/lib/products";
 import { site } from "@/lib/site";
-import { PageShell, Section } from "@/components/marketing/page-shell";
+import { PageShell, Section, Bullets } from "@/components/marketing/page-shell";
 
-export const metadata: Metadata = {
-  title: "Products",
+export const metadata = pageMetadata({
+  title: "Products | Hallcraft",
+  path: "/products",
   description:
-    "What Hallcraft includes: the measured floor plan studio, the item library, seating and guest management, and a shareable plan.",
-};
-
-const products = [
-  {
-    name: "Floor plan studio",
-    audience: "For planners and venues",
-    copy: "Draw a room at its real dimensions and place staging, tables, bars and walkways. Clearances are checked as you move things, so an attractive layout is also a workable one.",
-    points: ["Real dimensions", "Live clearance checks", "Version history"],
-  },
-  {
-    name: "Item library",
-    audience: "For the people who build the room",
-    copy: "A measured catalogue of tables, chairs, staging, rigging and bars with footprints and access needs - the difference between a mood board and a plan.",
-    points: ["Measured footprints", "Clearance rules", "Reusable across events"],
-  },
-  {
-    name: "Seating and guests",
-    audience: "For the front of house",
-    copy: "Seats belong to tables and tickets. Drag a guest to a seat and the plan, the chart and the name cards stay in agreement instead of drifting apart.",
-    points: ["Guest to seat mapping", "Table composition", "Check-in friendly"],
-  },
-  {
-    name: "Shareable plan",
-    audience: "For everyone else",
-    copy: "Send one exact plan instead of a sketch and a description. The venue, caterer and production team all read the same measurements.",
-    points: ["One shared version", "Print-accurate export", "No guest list exposed"],
-  },
-];
+    "Live now: the measured floor plan studio, the layout generator, the item library, seating and capacity, and plan exports.",
+});
 
 export default function ProductsPage() {
   return (
     <PageShell
       eyebrow="Products"
-      title="Four parts of one measured plan."
-      intro="Hallcraft is a single studio. The plan, the library, the seating and the share all read the same measurements, so nothing drifts between them."
-      meta={`${site.companyLine} Preview build.`}
+      title="Five parts of one measured plan. All live."
+      intro="Hallcraft is a single studio. The plan, the library, the seating and the exports all read the same measurements, so nothing drifts between them. Everything listed as live works today, free, in your browser."
+      meta={`Live at ${site.domain}`}
     >
       <div className="grid gap-3 sm:grid-cols-2">
-        {products.map((product) => (
+        {liveProducts.map((product) => (
           <div key={product.name} className="rounded-xl border border-[#e2dccf] bg-[#f8f4ea] p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-[14.5px] font-semibold text-[#111]">{product.name}</h2>
+              <h2 className="flex items-center gap-2 text-[14.5px] font-semibold text-[#111]">
+                {product.name}
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#e3efc3] px-2 py-0.5 text-[9.5px] font-semibold text-[#4b5b23]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#7d9a68]" />
+                  Live
+                </span>
+              </h2>
               <span className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#9a9488]">
                 {product.audience}
               </span>
@@ -67,6 +48,10 @@ export default function ProductsPage() {
           </div>
         ))}
       </div>
+
+      <Section title="Planned, not yet available">
+        <Bullets items={plannedFeatures} />
+      </Section>
 
       <Section title="Who Hallcraft serves">
         <p>

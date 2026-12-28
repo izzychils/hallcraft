@@ -114,7 +114,7 @@ export default function TeamPage() {
               <h2 className="text-[13px] font-semibold">Studio members</h2>
               <Badge tone="neutral">{active.length} active</Badge>
             </div>
-            <span className="text-[10.5px] text-[#9a9488]">Stored locally for this preview</span>
+            <span className="text-[10.5px] text-[#9a9488]">Stored in this browser</span>
           </div>
 
           <ul className="divide-y divide-[#ece6d9]">
@@ -224,10 +224,10 @@ export default function TeamPage() {
           <div className="rounded-2xl bg-[#0d4a45] p-4 text-[#eaf7df]">
             <p className="text-[10px] uppercase tracking-[0.16em] text-[#9fd3b8]">Site visits</p>
             <p className="mt-2 text-[15px] font-medium leading-5 tracking-[-0.02em]">
-              Vendors can open the plan on their phone without a paid seat.
+              Send vendors the plan before the site visit.
             </p>
             <p className="mt-2 text-[10.5px] leading-5 text-[#a9d6c0]">
-              Share a read-only preview link from any design. Measurements stay locked to the
+              Export a PNG or a printable PDF from any design. Every measurement comes from the
               latest saved version.
             </p>
           </div>

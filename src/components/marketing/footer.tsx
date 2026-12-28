@@ -35,7 +35,7 @@ const GROUPS = [
     links: [
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
-      // { label: "Company Verification", href: "/verify" },
+      { label: "Company Verification", href: "/verify" },
       { label: "Contact", href: "/contact" },
     ],
   },
@@ -66,7 +66,7 @@ export function Footer() {
             <div className="mt-4 flex items-center gap-2">
               <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-[#7d9a68]" />
               <span className="text-[10px] text-[#8a8376]">
-                Frontend preview · local data only
+                Live · plans stay on your device
               </span>
             </div>
           </div>

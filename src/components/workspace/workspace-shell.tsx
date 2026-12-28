@@ -148,7 +148,7 @@ function SidebarContent({
             />
           </div>
           <p className="mt-2 text-[10px] leading-4 text-[#a8a294]">
-            Frontend preview: all data is stored in this browser.
+            All data is stored in this browser.
           </p>
         </div>
       </nav>

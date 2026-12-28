@@ -42,7 +42,7 @@ export function ShareDialog({
       onClose={onClose}
       size="md"
       title="Share this plan"
-      description="Send a read-only room sheet to the venue, vendors or client."
+      description="Open a read-only room sheet to present the plan on this device."
       footer={
         <>
           <Button variant="outline" size="sm" onClick={onClose}>
@@ -63,10 +63,10 @@ export function ShareDialog({
             <Globe2 className="h-4 w-4 text-[#4b5b23]" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-[11.5px] font-medium">Anyone with the link can view</p>
+            <p className="text-[11.5px] font-medium">Read-only link for this device</p>
             <p className="mt-0.5 text-[10px] leading-4 text-[#8a8376]">
-              No editing, no measurements changed. This preview build stores the plan in this
-              browser, so the link opens on this device.
+              No editing, no measurements changed. Plans are stored in this browser, so
+              the link only opens on this device. To send a plan to someone else, export it.
             </p>
           </div>
         </div>

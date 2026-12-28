@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { Mail, MapPin, Clock } from "lucide-react";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { PageShell, Section } from "@/components/marketing/page-shell";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: `Contact ${site.company} about Hallcraft - a demo, a venue partnership or help with a plan.`,
-};
+export const metadata = pageMetadata({
+  title: "Contact | Hallcraft",
+  path: "/contact",
+  description: `Contact ${site.company} about a demo, a venue partnership or help with a plan.`,
+});
 
 export default function ContactPage() {
   return (
@@ -14,7 +15,7 @@ export default function ContactPage() {
       eyebrow="Contact"
       title="Tell us about the room."
       intro="Dimensions, headcount and what has to fit - staging, a dance floor, a bar, sight lines. That is usually enough for us to say whether Hallcraft handles your room."
-      meta={`${site.companyLine} ${site.location}.`}
+      meta={site.location}
     >
       <Section title="Email">
         <p>
@@ -60,7 +61,7 @@ export default function ContactPage() {
 
       <Section title="Before you write">
         <p>
-          This is a frontend preview: plans, guests and seating stay in your browser and are never
+          Hallcraft runs in your browser: plans and seating stay on your device and are never
           uploaded. Anything you send by email is read by {site.company} and handled as described in
           the{" "}
           <a

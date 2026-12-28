@@ -1,33 +1,34 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { PageShell, Section, Bullets } from "@/components/marketing/page-shell";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata = pageMetadata({
+  title: "About | Hallcraft",
+  path: "/about",
   description:
     "Hallcraft is a floor plan studio for events: draw the room, seat the guests and share an exact plan.", // "Hallcraft is a floor plan studio for events from Ivents: draw the room, seat the guests and share an exact plan.",
-};
+});
 
 export default function AboutPage() {
   return (
     <PageShell
       eyebrow="About"
       title="Every room only happens once. Plan it to the centimetre."
-      intro={`Hallcraft is an event space design studio from ${site.company}. It replaces the sketched layout on the back of a brief with a measured floor plan you can seat, check and share.`}
-      meta={`${site.companyLine} ${site.location}.`}
+      intro={`Hallcraft is an event space design studio based in ${site.location}. It replaces the sketched layout on the back of a brief with a measured floor plan you can seat, check and share.`}
+      meta={`${site.location}. Live now.`}
     >
       <Section title="What Hallcraft does">
         <p>
           Describe your event in plain language and AI generates a measured floor plan with tables,
-          staging, bars and walkways already positioned. You can then refine the layout, seat guests
-          against the plan, and Hallcraft checks clearances as you go, so a layout that looks fine in
+          staging, bars and walkways already positioned. You can then refine the layout and the
+          seating, and Hallcraft checks clearances as you go, so a layout that looks fine in
           a sketch does not fail on the night.
         </p>
         <p>
           AI assists throughout: from generating the first draft to suggesting optimal layouts,
-          checking for spatial conflicts, and counting capacity automatically. The finished plan is
-          shareable: the venue, the caterer and the production team all work from one version instead
+          checking for spatial conflicts, and counting capacity automatically. The finished plan
+          exports as an image, a PDF or a data file, so the venue, the caterer and the production team work from one version instead
           of three PDFs and a photograph of a whiteboard.
         </p>
       </Section>
@@ -47,19 +48,19 @@ export default function AboutPage() {
         <p>
           Hallcraft combines AI with real measurements rather than decoration: a plan is only useful
           if the numbers are true. AI reads your brief and generates layouts using measured items that
-          carry their footprint and clearance. Seats belong to tickets and tables, and the plan is the
-          same object the seating chart reads from.
+          carry their footprint and clearance. Seats belong to tables, so the seat count always
+          comes from the plan itself.
         </p>
         <p>
           AI assists with spatial reasoning, capacity counting, and safety checks while you maintain
-          full control over the design. This build is a frontend preview. Plans, guests and seating
-          live in your browser and are never uploaded.
+          full control over the design. Hallcraft is live and runs in your browser: plans
+          and seating stay on your device and are never uploaded.
         </p>
       </Section>
 
       <Section title="Who builds it">
         <p>
-          {site.companyLine} For commercial enquiries, venue partnerships or a walkthrough of a real
+          {site.company} is built in {site.location}. For commercial enquiries, venue partnerships or a walkthrough of a real
           room, write to{" "}
           <a
             className="font-semibold text-[#111] underline decoration-[#c9c1b0] underline-offset-2 hover:decoration-[#7d9a68]"
@@ -84,6 +85,13 @@ export default function AboutPage() {
           className="font-semibold text-[#111] underline decoration-[#c9c1b0] underline-offset-2 hover:decoration-[#7d9a68]"
         >
           contact the studio
+        </Link>
+        . Company details are on the{" "}
+        <Link
+          href="/verify"
+          className="font-semibold text-[#111] underline decoration-[#c9c1b0] underline-offset-2 hover:decoration-[#7d9a68]"
+        >
+          verification page
         </Link>
         .
       </p>

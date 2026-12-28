@@ -144,7 +144,7 @@ export default function SettingsPage() {
       </section>
 
       <p className="mt-5 text-center text-[10.5px] text-[#a09889]">
-        Hallcraft frontend preview · No data leaves this device.
+        Hallcraft · No data leaves this device.
       </p>
 
       <ConfirmDialog

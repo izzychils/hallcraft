@@ -19,6 +19,13 @@ npm run build       # production build
 npm run start       # serve the production build
 ```
 
+Check the deployed site (pages without JavaScript, canonicals, redirects, crawler access, SSL and email DNS):
+
+```bash
+node scripts/verify-site.mjs                        # live site
+node scripts/verify-site.mjs http://localhost:3000  # local build
+```
+
 ## Routes
 
 | Route | Purpose |

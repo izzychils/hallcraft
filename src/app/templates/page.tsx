@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, LayoutGrid } from "lucide-react";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { PageShell, Section, Bullets } from "@/components/marketing/page-shell";
 
-export const metadata: Metadata = {
-  title: "Templates",
+export const metadata = pageMetadata({
+  title: "Templates | Hallcraft",
+  path: "/templates",
   description:
     "Pre-built event floor plan templates for weddings, conferences, galas and corporate events. Start with a measured layout and adjust to your venue.",
-};
+});
 
 export default function TemplatesPage() {
   return (
@@ -21,13 +22,13 @@ export default function TemplatesPage() {
       <Section title="What you get">
         <p>
           Hallcraft templates are actual floor plans, not sketches. Each template includes measured
-          furniture from the item library, guest seating laid out to table assignments, clearance
+          furniture from the item library, seating laid out table by table, clearance
           checks and zones for arrival, service and production.
         </p>
         <p>
           Once opened, the template becomes your design: adjust table count, swap items, move the
           stage or add a bar. Every change is reflected immediately in the capacity, the spacing
-          checks and the shareable plan link.
+          checks and the exported plan.
         </p>
       </Section>
 
@@ -46,7 +47,7 @@ export default function TemplatesPage() {
         <p>
           Templates are accessed from inside the studio workspace. Log in, navigate to Templates,
           and choose a layout that matches your guest count and venue shape. The plan opens in the
-          editor where you can seat guests, adjust furniture and check clearances before sharing
+          editor where you can adjust seating and furniture and check clearances before sharing
           with the venue.
         </p>
       </Section>
