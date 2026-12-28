@@ -130,30 +130,6 @@ const INTELLIGENCE = [
   },
 ];
 
-const QUOTES = [
-  {
-    quote:
-      "We used to find the room’s problems on the morning of the build. Now we find them on a Tuesday, three weeks out, over coffee.",
-    name: "Amara Okonjo",
-    role: "Head of events, Northlight",
-    tone: "dark",
-  },
-  {
-    quote:
-      "The seating count is the thing. I can move four tables, see the capacity, and know whether the client’s guest list still fits before I reply.",
-    name: "Tony Bello",
-    role: "Production lead",
-    tone: "cream",
-  },
-  {
-    quote:
-      "Our venue team and the caterer finally read the same drawing. That alone removed half the site visits.",
-    name: "Luis Ferreira",
-    role: "Venue manager, The Foundry",
-    tone: "lilac",
-  },
-];
-
 export default function LandingPage() {
   const awardsScene = TEMPLATE_BY_ID.awards.build();
   awardsScene.name = "Aurora Awards 2026";
@@ -846,70 +822,6 @@ export default function LandingPage() {
               </div>
             </article>
           ))}
-        </div>
-      </section>
-
-      {/* Quotes */}
-      <section id="story" className="border-y border-[#e2dccf] bg-[#fbf8f1]">
-        <div className="mx-auto max-w-[1320px] px-5 py-16 lg:px-8 lg:py-24">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="eyebrow">From the room</p>
-              <h2 className="mt-3 text-[clamp(2.15rem,4.2vw,3.4rem)] font-medium leading-[1] tracking-[-0.055em]">
-                The people who build it
-                <br />
-                should see it first.
-              </h2>
-            </div>
-            <p className="max-w-xs text-[12px] leading-6 text-[#6f695e]">
-              Planners, production teams and venues, working from one saved version instead of
-              six attachments.
-            </p>
-          </div>
-
-          <div className="mt-9 grid gap-3 md:grid-cols-3">
-            {QUOTES.map((quote) => (
-              <figure
-                key={quote.name}
-                className={`flex min-h-[230px] flex-col justify-between rounded-xl border p-5 ${
-                  quote.tone === "dark"
-                    ? "border-[#171510] bg-[#171510] text-[#f5f1e6]"
-                    : quote.tone === "lilac"
-                      ? "border-[#d8c8ef] bg-[#e7dcfa] text-[#241b35]"
-                      : "border-[#ddd6c8] bg-[#f8f4ea] text-[#232019]"
-                }`}
-              >
-                <blockquote className="text-[13px] leading-6 tracking-[-0.01em]">
-                  “{quote.quote}”
-                </blockquote>
-                <figcaption
-                  className={`mt-6 flex items-center gap-2.5 border-t pt-3 text-[10.5px] ${
-                    quote.tone === "dark" ? "border-white/15" : "border-black/10"
-                  }`}
-                >
-                  <span
-                    className={`h-6 w-6 rounded-full ${
-                      quote.tone === "dark"
-                        ? "bg-[#d9f36b]"
-                        : quote.tone === "lilac"
-                          ? "bg-[#7c5cff]"
-                          : "bg-[#f05b35]"
-                    }`}
-                  />
-                  <span>
-                    <strong className="block font-medium">{quote.name}</strong>
-                    <span
-                      className={
-                        quote.tone === "dark" ? "text-[#a8a294]" : "text-[#857e70]"
-                      }
-                    >
-                      {quote.role}
-                    </span>
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
         </div>
       </section>
 
